@@ -17,7 +17,7 @@ The site stays live as long as the repository is public and Pages stays switched
 ## Making changes
 
 - **Text, events, times:** edit `index.html`. The ceremonies are in the `evs` list near the bottom of the file.
-- **Photos:** add a `.jpg` to `photos/`, then add it to the `P` list near the bottom of `index.html` (file name, horizontal focus point, description). The numbers in `[0,1,2,5,6]` choose which photos appear in the top slideshow; `[3,4,6,1,2,0,5]` choose the photo strip.
+- **Photos:** add a `.jpg` to `photos/`, then add it to the `P` list near the bottom of `index.html` (file name, horizontal focus point, description). The numbers in `[0,1,2,3,5]` choose which photos appear in the top slideshow; `[3,4,1,2,0,5]` choose the photo strip.
 - **Link preview not updating on WhatsApp:** WhatsApp caches previews. Sharing the link with `?v=2` added at the end shows the new image.
 
 ## Optional: your own domain

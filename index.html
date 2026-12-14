@@ -145,7 +145,7 @@ footer .te{font-size:22px;color:var(--muted);margin-top:4px}
 <section class="wrap">
   <h2 class="deco">Two families, one celebration</h2>
   <div class="fam">
-    <div><p class="k te">వధువు</p><h3>చి.ల.సౌ. రమ్యశ్రీ నాగులపల్లి</h3><p class="te">శ్రీ నాగులపల్లి అచ్చారావు &amp; శ్రీమతి నాగ చక్ర లక్ష్మి గార్ల కుమార్తె</p></div>
+    <div><p class="k te">వధువు</p><h3>చి.ల.సౌ. రమ్యశ్రీ నాగులపల్లి</h3><p class="te">శ్రీ నాగులపల్లి అచ్చారావు &amp; శ్రీమతి నాగచక్రలక్ష్మి గార్ల కుమార్తె</p></div>
     <div class="amp deco">&amp;</div>
     <div><p class="k te">వరుడు</p><h3>చి. మహేష్ భూపతి రాయుడు</h3><p class="te">శ్రీ అబ్బిరెడ్డి నాగేశ్వరరావు &amp; శ్రీమతి కృష్ణవేణి గార్ల కుమారుడు</p></div>
   </div>
@@ -156,10 +156,10 @@ footer .te{font-size:22px;color:var(--muted);margin-top:4px}
 
 <script>
 {
-  const P=[['0043','55%','The couple dancing in a shower of rose petals'],['0046','55%','Sitting on the red-oxide steps with a vintage radio'],['0062','50%','Among the green leaves in the garden'],['0042','62%','A shy moment by the wooden pillar'],['0076','50%','Walking together in the glass conservatory'],['0030','58%','Standing close in warm lamplight'],['0074','62%','Under the trees in the sunshine']];
+  const P=[['0043','55%','The couple dancing in a shower of rose petals'],['0046','55%','Sitting on the red-oxide steps with a vintage radio'],['0062','50%','Among the green leaves in the garden'],['0042','62%','A shy moment by the wooden pillar'],['0076','50%','Walking together in the glass conservatory'],['0030','58%','Standing close in warm lamplight']];
   const ph=i=>{const p=P[i%P.length];return `<div class="ph"><img src="photos/${p[0]}.jpg" alt="${p[2]}" style="object-position:${p[1]} 40%" loading="${i?'lazy':'eager'}"></div>`};
-  document.getElementById('track').innerHTML=[0,1,2,5,6].map(ph).join('');
-  document.getElementById('strip').innerHTML=[3,4,6,1,2,0,5].map(ph).join('');
+  document.getElementById('track').innerHTML=[0,1,2,3,5].map(ph).join('');
+  document.getElementById('strip').innerHTML=[3,4,1,2,0,5].map(ph).join('');
 
   // Small hand-drawn illustrations, one per ceremony (transparent SVG in the site's brass palette)
   const ART={
