@@ -35,10 +35,11 @@ h1,h2,h3,p{margin:0}
 .hc{position:relative;padding:0 max(5vw,16px) clamp(40px,6vw,72px);width:min(1240px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end;pointer-events:none}
 .hc a,.hc button{pointer-events:auto}
 .bless{font-family:var(--te);color:var(--brass-l);font-size:21px}
-h1{font-weight:400;font-size:clamp(38px,6vw,84px);line-height:1.02;overflow-wrap:anywhere;margin:12px 0 10px;color:#fff6e3}
-h1 span{display:block;color:var(--brass);font-size:.5em;margin:.1em 0}
+h1{font-weight:500;font-size:clamp(38px,6vw,84px);line-height:1.02;overflow-wrap:anywhere;margin:12px 0 10px;color:#fffdf7}
+h1 span{display:block;color:var(--brass-l);font-size:.5em;margin:.1em 0}
 .lead{color:var(--muted);max-width:34rem}
-.bless,h1,.lead{text-shadow:0 1px 3px rgba(8,22,16,.75),0 0 22px rgba(8,22,16,.55)}
+.bless,.lead{text-shadow:0 1px 3px rgba(8,22,16,.75),0 0 22px rgba(8,22,16,.55)}
+h1{text-shadow:0 2px 4px rgba(8,22,16,.7),0 0 30px rgba(8,22,16,.6)}
 .box{border:1px solid rgba(214,170,82,.55);padding:22px;background:rgba(15,42,31,.6);backdrop-filter:blur(4px)}
 .box .d{font-family:var(--serif);font-size:30px;line-height:1.1;color:#fff6e3}
 .box p{color:var(--muted);font-size:15px}
@@ -76,10 +77,9 @@ h2{font-weight:400;font-size:clamp(32px,4.4vw,50px);line-height:1.1;color:#fff6e
 .fam h3{font-family:var(--te);font-weight:400;font-size:clamp(36px,4.2vw,46px);line-height:1.25;margin:6px 0 12px;color:#fff6e3}
 .fam p{color:rgba(185,196,182,.62);font-size:18px;line-height:1.5}
 .fam p.k{color:var(--brass);font-size:20px}
-.strip{display:flex;scrollbar-width:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(5vw,16px) 16px;margin-top:40px}
+.strip{display:flex;scrollbar-width:none;gap:12px;overflow-x:auto;padding:8px 0 16px;-webkit-overflow-scrolling:touch;margin-top:40px}
 .strip .ph{flex:0 0 min(300px,70vw);aspect-ratio:3/4;border:1px solid rgba(214,170,82,.5)}
 .strip::-webkit-scrollbar{display:none}
-.strip .ph{scroll-snap-align:center}
 footer{text-align:center;padding:48px 16px;border-top:1px solid rgba(214,170,82,.3)}
 footer .n{font-size:32px;color:var(--brass-l)}
 footer .te{font-size:22px;color:var(--muted);margin-top:4px}
@@ -182,21 +182,33 @@ footer .te{font-size:22px;color:var(--muted);margin-top:4px}
   const ph=(i,clone,eager)=>{const p=P[i%P.length];return `<div class="ph"${clone?' aria-hidden="true"':''}><img src="photos/${p[0]}.jpg" alt="${clone?'':p[2]}" style="object-position:${p[1]} 40%" loading="${eager?'eager':'lazy'}"></div>`};
   // Endless carousel: the photos are laid out three times and, whenever scrolling comes to rest,
   // the position is quietly shifted back into the middle copy, so next from the last photo shows the first.
-  const loop=(el,order)=>{
+  const loop=(el,order,settle)=>{
     const n=order.length;
     el.innerHTML=[0,1,2].map(k=>order.map((i,j)=>ph(i,k!==1,k===1&&j===0)).join('')).join('');
     const set=()=>el.children[n].offsetLeft-el.children[0].offsetLeft;
     const fix=()=>{if(el.gliding)return;const s=set();if(el.scrollLeft<s*.5)el.scrollLeft+=s;else if(el.scrollLeft>=s*1.5)el.scrollLeft-=s};
     const c0=el.children[n],at=c=>c.getBoundingClientRect().left-el.getBoundingClientRect().left+el.scrollLeft;
     el.scrollLeft=at(c0)+c0.offsetWidth/2-el.clientWidth/2;
-    let t;
-    if('onscrollend' in window)el.addEventListener('scrollend',fix);
-    else el.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(fix,160)},{passive:true});
+    // When scrolling comes to rest (and no finger is on the screen): re-centre the loop, and for the
+    // strip glide the nearest photo to the exact middle, so it never depends on the browser's own snapping
+    let t,down=false,raf=0;
+    const glideTo=x=>{cancelAnimationFrame(raf);const from=el.scrollLeft,t0=performance.now(),T=420;el.gliding=true;
+      const step=now=>{const k=Math.min(1,(now-t0)/T),e=1-Math.pow(1-k,3);el.scrollLeft=from+(x-from)*e;
+        if(k<1)raf=requestAnimationFrame(step);else{el.gliding=false;fix()}};raf=requestAnimationFrame(step)};
+    const centre=()=>{const mid=el.getBoundingClientRect().left+el.clientWidth/2;let best=Infinity;
+      for(const c of el.children){const r=c.getBoundingClientRect(),d=r.left+r.width/2-mid;if(Math.abs(d)<Math.abs(best))best=d}
+      if(Math.abs(best)>.5)glideTo(el.scrollLeft+best)};
+    const rest=()=>{if(down||el.gliding)return;fix();if(settle)centre()};
+    const later=()=>{clearTimeout(t);t=setTimeout(rest,140)};
+    el.addEventListener('scroll',later,{passive:true});
+    el.addEventListener('touchstart',()=>{down=true;if(settle&&el.gliding){cancelAnimationFrame(raf);el.gliding=false}},{passive:true});
+    el.addEventListener('touchend',()=>{down=false;later()},{passive:true});
+    el.addEventListener('touchcancel',()=>{down=false;later()},{passive:true});
     el.fix=fix;
-    addEventListener('resize',fix);
+    addEventListener('resize',later);
   };
   loop(document.getElementById('track'),[0,1,2,3,5]);
-  loop(document.getElementById('strip'),[3,6,1,2,4,0,5]);
+  loop(document.getElementById('strip'),[3,6,1,2,4,0,5],true);
 
   // Small hand-drawn illustrations, one per ceremony (transparent SVG in the site's brass palette)
   const ART={
