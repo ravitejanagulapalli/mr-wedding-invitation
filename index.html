@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ramyasri &amp; Mahesh wedding invitation</title>
 <meta name="claude:search" content="A night-themed Telugu wedding invitation website in deep green with brass gold and kumkum red, a full-screen photo slideshow, a countdown, a ceremony timeline with small gold illustrations, the venue with directions and both families' names in Telugu.">
-<meta name="description" content="Ramyasri and Mahesh are getting married on Wednesday, 23 December 2026 at Sri Rajeshwari Kalyana Mandapam, Diwancheruvu.">
+<meta name="description" content="Ramyasri and Mahesh are getting married in the early hours of Thursday, 24 December 2026 (muhurtham 3:24 AM) at Sri Rajeshwari Kalyana Mandapam, Diwancheruvu.">
 <meta name="theme-color" content="#0f2a1f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ramyasri &amp; Mahesh | Wedding Invitation">
-<meta property="og:description" content="Muhurtham 3:24 AM, Wednesday 23 December 2026 · Sri Rajeshwari Kalyana Mandapam, Diwancheruvu">
+<meta property="og:description" content="Muhurtham 3:24 AM, Thursday 24 December 2026 · Sri Rajeshwari Kalyana Mandapam, Diwancheruvu">
 <meta property="og:url" content="https://ravitejanagulapalli.github.io/mr-wedding-invitation/">
 <meta property="og:image" content="https://ravitejanagulapalli.github.io/mr-wedding-invitation/link-preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -110,8 +110,8 @@ footer .te{font-size:22px;color:var(--muted);margin-top:4px}
       <div class="ctl"><button id="prev" aria-label="Previous photo">←</button><button id="next" aria-label="Next photo">→</button></div>
     </div>
     <div class="box">
-      <p class="d">Wednesday, 23 December 2026</p>
-      <p>Muhurtham 3:24 AM · Thula Lagnam</p>
+      <p class="d">Thursday, 24 December 2026</p>
+      <p>Muhurtham 3:24 AM (early morning) · Thula Lagnam</p>
       <p>Sri Rajeshwari Kalyana Mandapam, Diwancheruvu</p>
       <div class="count" id="count" aria-label="Countdown to the muhurtham"></div>
     </div>
@@ -215,8 +215,8 @@ footer .te{font-size:22px;color:var(--muted);margin-top:4px}
   const evs=[
     {d:'Sunday, 20 Dec',t:'8:00 AM',n:'Pellikuthuru',te:'పెళ్లికూతురు',p:'The bride is adorned and blessed by the family',a:'kalasam'},
     {d:'Sunday, 20 Dec',t:'5:00 PM',n:'Haldi',te:'హల్దీ',p:'Turmeric, marigolds and lots of laughter',a:'haldi'},
-    {d:'Wednesday, 23 Dec',t:'3:24 AM',n:'Sumuhurtham',te:'సుముహూర్తం',p:'Jeelakarra bellam in Thula Lagnam',a:'thali',main:1},
-    {d:'Wednesday, 23 Dec',t:'7:00 PM',n:'Pelli Bhojanam',te:'పెళ్లి భోజనం',p:'The wedding feast for all our guests',a:'leaf'}];
+    {d:'Wednesday, 23 Dec',t:'7:00 PM',n:'Pelli Bhojanam',te:'పెళ్లి భోజనం',p:'The wedding feast for all our guests',a:'leaf'},
+    {d:'Thursday, 24 Dec · early morning',t:'3:24 AM',n:'Sumuhurtham',te:'సుముహూర్తం',p:'Jeelakarra bellam in Thula Lagnam',a:'thali',main:1}];
   document.getElementById('tl').innerHTML=evs.map(e=>`<div class="it${e.main?' main':''}"><div class="w"><p>${e.t}<small>${e.d}</small></p>${ART[e.a]}</div><div class="pin"></div><div class="c"><h3>${e.n}</h3><p class="te">${e.te}</p><p>${e.p}</p></div></div>`).join('');
 
   const tr=document.getElementById('track');
@@ -224,7 +224,7 @@ footer .te{font-size:22px;color:var(--muted);margin-top:4px}
   document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
   document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
 
-  const target=new Date('2026-12-23T03:24:00+05:30'),cd=document.getElementById('count');
+  const target=new Date('2026-12-24T03:24:00+05:30'),cd=document.getElementById('count');
   const tick=()=>{let r=Math.max(0,(target-new Date())/1000);cd.innerHTML=[['Days',86400],['Hours',3600],['Mins',60],['Secs',1]].map(([l,v])=>{const n=Math.floor(r/v);r-=n*v;return `<div><b>${n}</b><span>${l}</span></div>`}).join('')};
   tick();setInterval(tick,1000);
 }
