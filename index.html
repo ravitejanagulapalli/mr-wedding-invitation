@@ -171,9 +171,9 @@ footer .te{font-size:22px;color:var(--muted);margin-top:4px}
 <section class="wrap">
   <h2 class="deco">Two families, one celebration</h2>
   <div class="fam">
-    <div><p class="k te">వధువు</p><h3>చి.ల.సౌ. రమ్యశ్రీ</h3><p class="te">శ్రీ నాగులపల్లి అచ్చారావు &amp; శ్రీమతి నాగచక్రలక్ష్మి గార్ల కుమార్తె</p></div>
+    <div><p class="k te">వధువు</p><h3>చి.ల.సౌ. రమ్యశ్రీ</h3><p class="te">శ్రీ నాగులపల్లి అచ్చారావు &amp; శ్రీమతి నాగచక్రలక్ష్మి దంపతుల ఏకైక కుమార్తె</p></div>
     <div class="amp deco">&amp;</div>
-    <div><p class="k te">వరుడు</p><h3>చి. మహేష్ భూపతి రాయుడు</h3><p class="te">శ్రీ అబ్బిరెడ్డి నాగేశ్వరరావు &amp; శ్రీమతి కృష్ణవేణి గార్ల కుమారుడు</p></div>
+    <div><p class="k te">వరుడు</p><h3>చి. మహేష్ భూపతి రాయుడు</h3><p class="te">శ్రీ అబ్బిరెడ్డి నాగేశ్వరరావు &amp; శ్రీమతి కృష్ణవేణి దంపతుల కనిష్ఠ కుమారుడు</p></div>
   </div>
 </section>
 <div class="strip" id="strip" aria-label="Photo strip"></div>
@@ -257,7 +257,7 @@ footer .te{font-size:22px;color:var(--muted);margin-top:4px}
       </g>
       <g class="rock2"><path d="M46 104c0-6 6-10 14-10s14 4 14 10z" fill="#7a4a24"/><g fill="#c9a06a"><circle cx="54" cy="98" r="1.4"/><circle cx="60" cy="96" r="1.4"/><circle cx="66" cy="98" r="1.4"/><circle cx="58" cy="101" r="1.4"/><circle cx="63" cy="101" r="1.4"/></g></g>
     </svg>`,
-    // Pelli bhojanam: banana leaf with rice, curries and laddu, steam rising
+    // Reception: banana leaf with rice, curries and laddu, steam rising
     leaf:`<svg class="art" viewBox="0 0 120 120" aria-hidden="true">
       <path class="steam" d="M50 40c-4-6 4-10 0-16" stroke="#f2e9d6" stroke-width="2" fill="none" stroke-linecap="round"/><path class="steam b" d="M64 40c-4-6 4-10 0-16" stroke="#f2e9d6" stroke-width="2" fill="none" stroke-linecap="round"/><path class="steam c" d="M57 38c-4-6 4-10 0-16" stroke="#f2e9d6" stroke-width="2" fill="none" stroke-linecap="round"/>
       <ellipse cx="60" cy="100" rx="50" ry="6" fill="#000" opacity=".25"/>
@@ -272,7 +272,7 @@ footer .te{font-size:22px;color:var(--muted);margin-top:4px}
   const evs=[
     {d:'Sunday, 20 Dec',t:'8:00 AM',n:'Pellikuthuru',te:'పెళ్లికూతురు',p:'The bride is adorned and blessed by the family',a:'kalasam'},
     {d:'Sunday, 20 Dec',t:'5:00 PM',n:'Haldi',te:'హల్దీ',p:'Turmeric, marigolds and lots of laughter',a:'haldi'},
-    {d:'Wednesday, 23 Dec',t:'7:00 PM',n:'Pelli Bhojanam',te:'పెళ్లి భోజనం',p:'The wedding feast for all our guests',a:'leaf'},
+    {d:'Wednesday, 23 Dec',t:'7:00 PM',n:'Reception',te:'రిసెప్షన్',p:'Dinner and celebrations with all our guests',a:'leaf'},
     {d:'Thursday, 24 Dec · early morning',t:'3:24 AM',n:'Sumuhurtham',te:'సుముహూర్తం',p:'Jeelakarra bellam in Thula Lagnam',a:'thali',main:1}];
   document.getElementById('tl').innerHTML=evs.map(e=>`<div class="it${e.main?' main':''}"><div class="w"><p>${e.t}<small>${e.d}</small></p>${ART[e.a]}</div><div class="pin"></div><div class="c"><h3>${e.n}</h3><p class="te">${e.te}</p><p>${e.p}</p></div></div>`).join('');
 
